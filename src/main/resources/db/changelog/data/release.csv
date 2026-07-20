@@ -1,0 +1,9 @@
+﻿release_code|description|created_at
+a|Datadictionary v4 as it was when Shailen left|2023-12-31 00:00:00
+b|Included 2017 release|2023-12-31 00:00:00
+c|Equine codes|2023-12-31 00:00:00
+d|Equine codes + translations (es-ES, pt-PT, pt-BR)|2023-12-31 00:00:00
+e|Updated equine and new farm and exotic codes.  Deactivated duplicate codes from c & d.|2023-12-31 00:00:00
+f|Corrected duplicate codes issued in release d|2023-12-31 00:00:00
+g|Avian codes, and new small animal and equine codes.|2024-01-31 00:00:00
+h|Inferred VeNom concepts and supporting terms added from relationship mappings to complete the coding graph.|2025-11-30 00:00:00

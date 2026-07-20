@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="00000000000003-committee_member" author="avobyte">
+
+        <createTable tableName="committee_member">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Keep nullable=true so your CSV rows with blank public_id load cleanly.
+                 (If you want this NOT NULL later, we can add a follow-up changeset to backfill UUIDs and add NOT NULL.) -->
+            <column name="public_id" type="${uuidType}" defaultValueComputed="gen_random_uuid()">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="committee_name" type="VARCHAR(255)"/>
+            <column name="committee_type" type="VARCHAR(64)"/>
+            <column name="domain" type="VARCHAR(64)"/>
+            <column name="display_order" type="INT"/>
+
+            <column name="role" type="VARCHAR(32)"/>
+            <column name="role_title" type="VARCHAR(255)"/>
+            <column name="honorific" type="VARCHAR(32)"/>
+
+            <column name="first_name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(128)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="org_name" type="VARCHAR(255)"/>
+            <column name="title_at_org" type="VARCHAR(512)"/>
+            <column name="email" type="VARCHAR(320)"/>
+            <column name="contact_phone" type="VARCHAR(32)"/>
+            <column name="location" type="VARCHAR(512)"/>
+            <column name="website_url" type="VARCHAR(1024)"/>
+            <column name="image_url" type="VARCHAR(1024)"/>
+
+            <column name="start_date" type="DATE" defaultValueComputed="now()"/>
+            <column name="end_date" type="DATE"/>
+
+            <!-- match your simpler style -->
+            <column name="created_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <!-- Helpful indexes -->
+        <createIndex tableName="committee_member" indexName="idx_cm_committee_name">
+            <column name="committee_name"/>
+        </createIndex>
+        <createIndex tableName="committee_member" indexName="idx_cm_domain">
+            <column name="domain"/>
+        </createIndex>
+        <createIndex tableName="committee_member" indexName="idx_cm_last_first">
+            <column name="last_name"/>
+            <column name="first_name"/>
+        </createIndex>
+
+        <!-- Load Data from CSV (pipe-delimited, with headers) -->
+        <loadData tableName="committee_member" file="db/changelog/data/committee_members.csv" separator="|" headerRow="true"/>
+    </changeSet>
+</databaseChangeLog>

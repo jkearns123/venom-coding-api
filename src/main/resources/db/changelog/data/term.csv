@@ -1,0 +1,369 @@
+﻿term_id|name|active|first_release_code
+13|Alopecia|TRUE|a
+16|Behavioural abnormality|TRUE|a
+18|Bleeding - bruising|TRUE|a
+20|Blindness|TRUE|a
+22|Cardiac (heart) abnormality - other|TRUE|a
+23|Dental (tooth) disorder|FALSE|a
+27|Colic|TRUE|a
+29|Coughing|TRUE|a
+32|Faecal appearance abnormal - diarrhoea|TRUE|a
+36|Discharge - nasal (nose)|TRUE|a
+38|Cataract|TRUE|a
+43|Discharge - ocular (eye)|TRUE|a
+46|Discharge - vaginal|TRUE|a
+49|Dysphonia|TRUE|a
+51|Dyspnoea - without coughing|TRUE|a
+55|Dyspnoea - with coughing|TRUE|a
+57|Dystocia|TRUE|a
+59|Exercise intolerance - episodic|TRUE|a
+62|Gait abnormality - ataxia|TRUE|a
+65|Gait abnormality - lameness|TRUE|a
+67|Gait abnormality - other|TRUE|a
+68|Hirsutism|TRUE|a
+70|Icterus|FALSE|a
+71|Intoxication (poisoning)/toxin exposure|TRUE|a
+72|Mentation altered - anxious/distressed|TRUE|a
+74|Mucous membranes abnormal - pale|TRUE|a
+75|Mucous membranes abnormal - other|TRUE|a
+76|Ophthalmic (eye) abnormality|TRUE|a
+77|Pain - other|TRUE|a
+79|Panting|TRUE|a
+81|Polyuria/polydipsia|TRUE|a
+82|Poor performance|TRUE|a
+84|Pruritus|TRUE|a
+86|Regurgitation|TRUE|a
+88|Respiratory noise increased|TRUE|a
+90|Salivation - increased/drooling|TRUE|a
+93|Seizure(s)|TRUE|a
+96|Sneezing|TRUE|a
+98|Traumatic episode|TRUE|a
+100|Vision impaired|TRUE|a
+101|Vomiting|FALSE|a
+103|Weakness|TRUE|a
+105|Wound|TRUE|a
+178|Appetite decreased|TRUE|a
+179|Appetite increased|TRUE|a
+183|Defaecation abnormal - decreased frequency|TRUE|a
+184|Defaecation abnormal - increased frequency|TRUE|a
+185|Defaecation abnormal - defaecatory tenesmus|TRUE|a
+186|Defaecation abnormal - other|TRUE|a
+187|Faecal appearance abnormal - other|TRUE|a
+188|Failure to gain weight|TRUE|a
+189|Urination abnormal - dysuria|TRUE|a
+191|Urination abnormal - oliguria|TRUE|a
+192|Urination abnormal - other|TRUE|a
+193|Urination abnormal - pollakiuria|TRUE|a
+194|Polyuria|TRUE|a
+195|Urine colour abnormal|TRUE|a
+196|Weight gain|TRUE|a
+197|Weight loss|TRUE|a
+249|Abdominal distension|FALSE|a
+312|Anorexia|TRUE|a
+324|DIAGNOSIS NOT MADE (No diagnosis)|TRUE|a
+325|DIAGNOSIS UNCHANGED from last visit|TRUE|a
+326|Abdominal wall rupture|TRUE|a
+327|Cerebellar abiotrophy|TRUE|a
+328|Abscess|FALSE|a
+329|Abscess - brain|TRUE|a
+330|Abscess - Cat bite abscess (CBA)|TRUE|a
+331|Abscess - hepatic (liver)|TRUE|a
+332|Abscess - neck (cervical)|TRUE|a
+333|Abscess - oral (mouth)|TRUE|a
+334|Abscess - oral (mouth), dental (tooth)|TRUE|a
+335|Abscess - pancreatic|TRUE|a
+336|Abscess - peritoneal|TRUE|a
+337|Abscess - prostatic|TRUE|a
+338|Abscess - retrobulbar|TRUE|a
+339|Abscess - retropharyngeal|TRUE|a
+340|Abscess - spinal cord|TRUE|a
+341|Abscess - splenic|TRUE|a
+342|Abscess - testicular|TRUE|a
+343|Acne|TRUE|a
+344|Acne - Canine acne|TRUE|a
+345|Acne - Feline acne|TRUE|a
+346|Acne - Juvenile acne|TRUE|a
+347|Acral lick dermatitis (granuloma)|TRUE|a
+349|Acral mutilation|TRUE|a
+350|Acromegaly|TRUE|a
+351|Actinic keratosis|TRUE|a
+352|Acute lung injury (ALI)|TRUE|a
+353|Acute respiratory distress syndrome (ARDS)|TRUE|a
+354|Addison's disease (primary hypoadrenocorticism)|TRUE|a
+355|Addisonian crisis (severe adrenocortical insufficiency)|TRUE|a
+356|Adenocarcinoma|FALSE|a
+357|Adenocarcinoma - anal sac|FALSE|a
+358|Adenocarcinoma - apocrine adenocarcinoma of anal sac|TRUE|a
+359|Adenocarcinoma - aural (ear)|TRUE|a
+360|Adenocarcinoma - cutaneous (skin)|FALSE|a
+361|Adenocarcinoma - gastrointestinal|FALSE|a
+362|Adenocarcinoma - hepatic (liver)|TRUE|a
+363|Adenocarcinoma - oesophageal|TRUE|a
+364|Adenocarcinoma - prostatic|TRUE|a
+365|Adenocarcinoma - pulmonary (lung)|TRUE|a
+366|Adenocarcinoma - rectal|TRUE|a
+367|Adenocarcinoma - renal (kidney)|TRUE|a
+368|Adenocarcinoma - salivary|FALSE|a
+369|Adenocarcinoma - tonsillar|FALSE|a
+370|Adenoma - apocrine adenoma of anal sac|TRUE|a
+371|Adverse reaction to blood transfusion|TRUE|a
+372|Adverse reaction to drug|FALSE|a
+373|Adverse reaction to drug - Non-steroidal anti-inflammatory drug (NSAID)|FALSE|a
+374|Adverse reaction to food|TRUE|a
+376|Alopecia areata/pseudopelade|TRUE|a
+377|Alopecia X|TRUE|a
+378|Alopecia/hair coat abnormality|TRUE|a
+379|Alopecia/hair coat abnormality - glucocorticoid reaction|TRUE|a
+380|Alopecia/hair coat abnormality - injection reaction|TRUE|a
+381|Alveolitis, fibrosing|TRUE|a
+382|Ameloblastoma of the jaw|TRUE|a
+383|Amyloidosis|FALSE|a
+384|Amyloidosis - hepatic (liver)|TRUE|a
+385|Amyloidosis - renal (kidney)|TRUE|a
+386|Anaemia|FALSE|a
+387|Anaemia - aplastic|TRUE|a
+388|Anaemia - non-regenerative|TRUE|a
+389|Anaemia - regenerative|TRUE|a
+390|Anaemia due to blood loss (haemorrhage)|TRUE|a
+391|Anaemia of chronic disease|TRUE|a
+392|Anaemia of chronic renal (kidney) failure|TRUE|a
+393|Anal atresia (atresia ani)|TRUE|a
+394|Anal furunculosis|TRUE|a
+395|Anal sac abscess|TRUE|a
+396|Anal sac disorder|TRUE|a
+397|Anal sac impaction|TRUE|a
+398|Anal stricture|TRUE|a
+399|Anaphylactoid reaction|TRUE|a
+400|Anaphylaxis|TRUE|a
+401|Ankylosis|TRUE|a
+402|Ankylosis - hock|TRUE|a
+403|Ankylosis - stifle|TRUE|a
+404|Aortic aneurysm|TRUE|a
+405|Aortic valve regurgitation/insufficiency|TRUE|a
+406|Aortic valve stenosis|TRUE|a
+407|Arachnoid cyst - cerebral (brain)|TRUE|a
+408|Arachnoid cyst - spinal|FALSE|a
+409|Arnold-Chiari malformation|FALSE|a
+410|Arnold-Chiari malformation type I|FALSE|a
+411|Arnold-Chiari malformation type II|FALSE|a
+412|Arthritis|FALSE|a
+413|Arthritis - bacterial|FALSE|a
+414|Ascites|TRUE|a
+415|Aspergillosis|TRUE|a
+416|Aspergillus dermatitis|TRUE|a
+417|Atopy|FALSE|a
+418|Aural (ear) haematoma|TRUE|a
+419|Auricular chondritis|TRUE|a
+420|Avascular necrosis of the femoral head (Legg-Calvé-Perthes disease)|TRUE|a
+421|Azotaemia|FALSE|a
+422|Bacterial overgrowth syndrome|FALSE|a
+423|Balanitis (glans penis inflammation)|TRUE|a
+424|Basal cell tumour|FALSE|a
+425|Behaviour disorder|TRUE|a
+426|Benign prostatic hyperplasia (BPH)|TRUE|a
+427|Biliary tract disorder|FALSE|a
+428|Biliary tract disorder - obstructive|TRUE|a
+429|Biliary tract disorder - obstructive, extrahepatic|TRUE|a
+430|Biliary tract perforation|FALSE|a
+431|Biliary tract rupture (not gallbladder)|TRUE|a
+432|Bite injury|TRUE|a
+433|Bite injury - cat bite|TRUE|a
+434|Bite injury - dog bite|TRUE|a
+435|Black hair follicular dysplasia|TRUE|a
+436|Blepharitis|TRUE|a
+437|Blepharoedema|TRUE|a
+438|Blindness|FALSE|a
+439|Blindness - bilateral|TRUE|a
+440|Blindness - central|TRUE|a
+441|Blindness - peripheral|TRUE|a
+442|Blindness - unilateral|TRUE|a
+443|Bone implant complication|FALSE|a
+444|Bone implant complication - broken or fatigued|TRUE|a
+445|Bone implant complication - infected|TRUE|a
+446|Bone implant complication - loosened|TRUE|a
+447|Bone implant complication - migrated|TRUE|a
+448|Bone marrow disorder|TRUE|a
+449|Bordetellosis|TRUE|a
+450|Botulism|TRUE|a
+451|Bowen's disease|FALSE|a
+452|Brachial plexus disorder|FALSE|a
+453|Brachial plexus injury/avulsion|TRUE|a
+454|Brachycephalic airway obstruction syndrome (BAOS)|TRUE|a
+455|Brain disorder|TRUE|a
+456|Brain haemorrhage|TRUE|a
+457|Brain injury - traumatic (TBI)|TRUE|a
+458|Brainstem disorder|TRUE|a
+459|Brainstem herniation|TRUE|a
+460|Brainstem infarction|TRUE|a
+461|Bronchiectasis|TRUE|a
+462|Bronchitis|FALSE|a
+463|Bronchitis - acute|TRUE|a
+464|Bronchitis - allergic|TRUE|a
+465|Bulla of lung|TRUE|a
+466|Burn injury|TRUE|a
+467|Cachexia|TRUE|a
+468|Cachexia - cancer|TRUE|a
+469|Cachexia - cardiac|TRUE|a
+470|Calcinosis circumscripta|TRUE|a
+471|Calcinosis cutis|TRUE|a
+472|Calicivirus infection|TRUE|a
+473|Callus|TRUE|a
+474|Campylobacteriosis|TRUE|a
+475|Candidiasis|TRUE|a
+476|Canine chronic bronchitis/obstructive airway disease|TRUE|a
+477|Canine distemper|TRUE|a
+478|Canine haemorrhagic gastroenteritis (HGE)|FALSE|a
+479|Carcinoma/carcinoma in situ|FALSE|a
+480|Carcinoma/carcinoma in situ - biliary tract|FALSE|a
+481|Carcinoma/carcinoma in situ - bronchial/bronchiolar|FALSE|a
+482|Carcinoma/carcinoma in situ - hepatocellular|FALSE|a
+483|Carcinoma/carcinoma in situ - intestinal|FALSE|a
+484|Carcinoma/carcinoma in situ - intestinal, colon|FALSE|a
+485|Carcinoma/carcinoma in situ - laryngeal|FALSE|a
+486|Carcinoma/carcinoma in situ - lung (pulmonary) parenchyma|FALSE|a
+487|Carcinoma/carcinoma in situ - nasal cavity|FALSE|a
+488|Carcinoma/carcinoma in situ - oesophageal|FALSE|a
+489|Carcinoma/carcinoma in situ - pancreatic|FALSE|a
+490|Carcinoma/carcinoma in situ - prostatic|FALSE|a
+491|Carcinoma/carcinoma in situ - rectal|FALSE|a
+492|Carcinoma/carcinoma in situ - renal (kidney)|FALSE|a
+493|Carcinoma/carcinoma in situ - salivary apparatus|FALSE|a
+494|Carcinoma/carcinoma in situ - skin (cutaneous)|FALSE|a
+495|Carcinoma/carcinoma in situ - skin (cutaneous), perianal|FALSE|a
+496|Carcinoma/carcinoma in situ - stomach (gastric)|FALSE|a
+497|Carcinoma/carcinoma in situ - stomach (gastric), pylorus|FALSE|a
+498|Carcinoma/carcinoma in situ - thyroid|FALSE|a
+499|Carcinoma/carcinoma in situ - tonsil|FALSE|a
+500|Carcinoma/carcinoma in situ - urethral|FALSE|a
+501|Carcinoma/carcinoma in situ - urinary bladder|FALSE|a
+502|Cardiac conduction disorder|FALSE|a
+503|Cardiac conduction disorder - atrial fibrillation|FALSE|a
+504|Cardiac tamponade|TRUE|a
+505|Cardiomegaly|TRUE|a
+506|Cardiomyopathy - Canine dilated cardiomyopathy|TRUE|a
+507|Cardiomyopathy - Canine hypertrophic cardiomyopathy|TRUE|a
+508|Cardiomyopathy - Feline dilated cardiomyopathy|TRUE|a
+509|Cardiomyopathy - Feline hypertrophic cardiomyopathy|TRUE|a
+510|Cardiomyopathy - Feline restrictive cardiomyopathy|TRUE|a
+511|Cardiomyopathy - Feline unclassified cardiomyopathy|TRUE|a
+512|Cardiomyopathy - unclassified or class undetermined|TRUE|a
+513|Cardiomyopathy, primary|TRUE|a
+514|Cardiomyopathy, secondary|FALSE|a
+515|Cardiomyopathy, secondary - hypertensive|TRUE|a
+516|Cardiomyopathy, secondary - taurine-deficiency|TRUE|a
+517|Cardiomyopathy, secondary - thyrotoxic|TRUE|a
+518|Cardiopulmonary arrest|TRUE|a
+519|Cat flu|TRUE|a
+520|Cataplexy|TRUE|a
+521|Cataract|FALSE|a
+522|Cataract - complete|TRUE|a
+523|Cataract - congenital|TRUE|a
+524|Cataract - diabetic|TRUE|a
+525|Cataract - incipient (immature)|TRUE|a
+526|Cataract - incomplete|TRUE|a
+527|Cataract - Morgagnian|TRUE|a
+528|Cauda equina syndrome (Cauda equina neuritis, Lumbosacral syndrome)|TRUE|a
+529|Cellulitis|TRUE|a
+530|Cerebellar ataxia|TRUE|a
+531|Cerebellar disorder|FALSE|a
+532|Cerebellar herniation|TRUE|a
+533|Cerebellar infarction|TRUE|a
+534|Cerebral infarction|TRUE|a
+535|Cerebrovascular accident (CVA)|TRUE|a
+536|Cerebrovascular disorder|TRUE|a
+537|Chalazion (meibomian cyst)|TRUE|a
+538|Cheilitis (inflammation of lips)|TRUE|a
+539|Chemical injury to skin (cutaneous)|TRUE|a
+540|Chemodectoma|TRUE|a
+541|Chlamydiosis|TRUE|a
+542|Cholangitis|TRUE|a
+543|Cholangiohepatitis|TRUE|a
+544|Cholangitis/cholangiohepatitis syndrome, feline|TRUE|a
+545|Cholecystitis|TRUE|a
+546|Cholelithiasis|TRUE|a
+547|Cholestasis|TRUE|a
+548|Cholesteatoma|FALSE|a
+549|Cholesteatoma - middle ear|TRUE|a
+550|Chondrosarcoma|FALSE|a
+551|Chordae tendinae abnormality - mitral|TRUE|a
+552|Chordae tendinae abnormality - tricuspid|TRUE|a
+553|Chordae tendinae rupture|TRUE|a
+554|Chorioretinitis|TRUE|a
+555|Chronic airway disease|TRUE|a
+556|Chylothorax|TRUE|a
+557|Chylothorax, malignant|TRUE|a
+558|Claw disorder|FALSE|a
+559|Claw injury (traumatic)|TRUE|a
+560|Cleft palate|TRUE|a
+561|Clostridiosis|TRUE|a
+562|Coagulopathy (clotting disorder)|TRUE|a
+563|Coagulopathy (clotting disorder) - acquired|TRUE|a
+564|Coagulopathy (clotting disorder) - inherited|TRUE|a
+565|Cobalamin (vitamin B12) deficiency|TRUE|a
+566|Coccidiosis|TRUE|a
+567|Cognitive dysfunction|TRUE|a
+568|Cold agglutinin disease|TRUE|a
+569|Colitis|FALSE|a
+570|Colitis - chronic|TRUE|a
+571|Colitis - eosinophilic|TRUE|a
+572|Colitis - lymphocytic/plasmacytic|TRUE|a
+573|Colitis - ulcerative|TRUE|a
+574|Collie Eye Anomaly|TRUE|a
+575|Colonic stricture|TRUE|a
+576|Colour dilution alopecia|TRUE|a
+577|Colour mutant alopecia|TRUE|a
+578|Compartment syndrome|TRUE|a
+579|Congenital disorder|TRUE|a
+580|Conjunctivitis, infectious|TRUE|a
+581|Conjunctivitis, infectious - presumed Feline herpes virus|TRUE|a
+582|Conjunctivitis, non-infectious|TRUE|a
+583|Constipation|TRUE|a
+584|Copper-associated hepatitis in Bedlington Terriers|TRUE|a
+585|Cor pulmonale|TRUE|a
+586|Corneal degeneration|TRUE|a
+587|Corneal dystrophy|TRUE|a
+588|Corneal dystrophy - endothelial|TRUE|a
+589|Corneal dystrophy - epithelial|TRUE|a
+590|Corneal dystrophy - stromal|TRUE|a
+591|Corneal laceration|TRUE|a
+592|Corneal melanosis|TRUE|a
+593|Corneal perforation|TRUE|a
+594|Corneal scar|TRUE|a
+595|Corneal sequestrum|TRUE|a
+596|Corneal stromal abscess|TRUE|a
+597|Corneal ulcer|FALSE|a
+598|Corneal ulcer - infective|FALSE|a
+599|Corneal ulcer - infective, bacterial|FALSE|a
+600|Corneal ulcer - infective, viral|FALSE|a
+601|Corneal ulcer - non-healing ulcer (indolent)|FALSE|a
+602|Cornification disorder|TRUE|a
+603|Coronary artery abnormality|TRUE|a
+604|Coronavirus infection|TRUE|a
+605|Cowpoxvirus infection|TRUE|a
+606|Cranial neuropathy|TRUE|a
+607|Craniomandibular osteopathy|TRUE|a
+608|Cricopharyngeal achalasia (cricopharyngeal dysphagia)|TRUE|a
+609|Cruciate disease|TRUE|a
+610|Cruciate ligament instability - caudal|TRUE|a
+611|Cruciate ligament instability - cranial|TRUE|a
+612|Cruciate ligament instability, partial - caudal|TRUE|a
+613|Cruciate ligament instability, partial - cranial|TRUE|a
+614|Cruciate ligament rupture - caudal|TRUE|a
+615|Cruciate ligament rupture - cranial|TRUE|a
+616|Cruciate ligament rupture - caudal and cranial|TRUE|a
+617|Cryptococcosis|TRUE|a
+618|Cryptorchidism - bilateral|TRUE|a
+619|Cryptorchidism - unilateral|TRUE|a
+620|Cryptosporidiosis|TRUE|a
+621|Cutaneous horn|TRUE|a
+622|Cutaneous lupus erythematosus|TRUE|a
+623|Cyclic flank alopecia|TRUE|a
+624|Cystitis|TRUE|a
+625|Cystitis - bacterial|TRUE|a
+626|Cystitis - chronic|TRUE|a
+627|Cystitis - polypoid|TRUE|a
+628|Deafness - complete|TRUE|a
+629|Deafness - partial|TRUE|a
+630|Dental (tooth) disease|FALSE|a
+631|Dental (tooth) structure injury|TRUE|a
+632|Dermatitis|FALSE|a

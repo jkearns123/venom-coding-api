@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+      http://www.liquibase.org/xml/ns/dbchangelog
+      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="20260207-01-create-report-job-seq" author="avobyte">
+        <createSequence
+                catalogName="venom_coding"
+                schemaName="venom_coding"
+                sequenceName="report_job_seq"
+                startValue="1"
+                incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="00000000000009-01-report-job" author="avobyte">
+        <!-- REPORT JOB TABLE -->
+        <createTable tableName="report_job" schemaName="venom_coding">
+
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="public_id" type="${uuidType}">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="report_type" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="format" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- FK TO USER -->
+            <column name="requested_by_user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="requested_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="completed_at" type="TIMESTAMP"/>
+
+            <column name="filename" type="VARCHAR(255)"/>
+            <column name="content_type" type="VARCHAR(255)"/>
+
+            <!-- storing file directly for now -->
+            <column name="file_bytes" type="BYTEA"/>
+
+            <column name="error_message" type="TEXT"/>
+        </createTable>
+
+        <!-- FOREIGN KEY CONSTRAINT -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="report_job"
+                baseColumnNames="requested_by_user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_report_job_user"/>
+
+        <!-- INDEXES -->
+        <createIndex
+                schemaName="venom_coding"
+                tableName="report_job"
+                indexName="idx_report_job_user">
+            <column name="requested_by_user_id"/>
+        </createIndex>
+
+        <createIndex
+                schemaName="venom_coding"
+                tableName="report_job"
+                indexName="idx_report_job_status">
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

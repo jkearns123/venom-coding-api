@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="00000000000002-curated_pet_med" author="avobyte">
+        <!-- Creating Systemic Drug Common Trade Names & Synonyms Table -->
+        <createTable tableName="curated_pet_medication">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="generic_name" type="VARCHAR(255)"/>
+            <column name="simplified_anglicized_phonetic_transcription" type="VARCHAR(255)"/>
+            <column name="american_phonetic_transcription" type="VARCHAR(255)"/>
+            <column name="international_phonetic_alphabet" type="VARCHAR(255)"/>
+            <column name="drug_overview" type="VARCHAR(10000)"/>
+            <column name="possible_applications" type="VARCHAR(6000)"/>
+            <column name="reported_mode_of_action" type="VARCHAR(6000)"/>
+            <column name="reported_absorption_processing" type="VARCHAR(6000)"/>
+            <column name="general_use_notes_pet_owners" type="VARCHAR(6000)"/>
+            <column name="in_case_of_overdose" type="VARCHAR(6000)"/>
+            <column name="known_possible_interactions" type="VARCHAR(6000)"/>
+            <column name="possible_side_effects" type="VARCHAR(6000)"/>
+            <column name="reported_cautions_limitations" type="VARCHAR(6000)"/>
+            <column name="reported_dosage_examples" type="VARCHAR(40000)"/>
+            <column name="suggested_observations" type="VARCHAR(15000)"/>
+            <column name="created_date" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="last_modified_date" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <!-- Load Data from CSV -->
+        <loadData tableName="curated_pet_medication" file="db/changelog/data/curated_pet_medication.csv" separator="|"
+                  headerRow="true"/>
+    </changeSet>
+</databaseChangeLog>

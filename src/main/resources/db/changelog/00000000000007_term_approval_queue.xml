@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <property name="schemaName" value="venom_coding"/>
+
+    <changeSet id="00000000000007-01-create-term-approval-queue" author="venom">
+        <createTable tableName="term_approval_queue" schemaName="venom_coding">
+            <column name="approval_id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="action_type" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="VARCHAR(15)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- null for CREATE, required for UPDATE/DELETE -->
+            <column name="term_id" type="BIGINT"/>
+
+            <!-- one subset per request -->
+            <column name="subset_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="proposed_name" type="VARCHAR(255)"/>
+
+            <!-- g/h/i... -->
+            <column name="version" type="VARCHAR(10)"/>
+
+            <column name="version_reason" type="VARCHAR(2000)"/>
+
+            <column name="created_by_user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="reviewed_by_user_id" type="BIGINT"/>
+            <column name="reviewed_at" type="TIMESTAMP"/>
+            <column name="review_notes" type="VARCHAR(4000)"/>
+        </createTable>
+
+        <!-- FK: subset -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue"
+                baseColumnNames="subset_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="subset"
+                referencedColumnNames="subset_id"
+                constraintName="fk_taq_subset"/>
+
+        <!-- FK: term (nullable) -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue"
+                baseColumnNames="term_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_taq_term"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue"
+                baseColumnNames="created_by_user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_taq_created_by_user"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue"
+                baseColumnNames="reviewed_by_user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_taq_reviewed_by_user"/>
+
+        <!-- Helpful indexes -->
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue" indexName="idx_taq_status_created_at">
+            <column name="status"/>
+            <column name="created_at"/>
+        </createIndex>
+
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue" indexName="idx_taq_term_id">
+            <column name="term_id"/>
+        </createIndex>
+
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue" indexName="idx_taq_subset_id">
+            <column name="subset_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="00000000000007-02-create-term-approval-queue-scope" author="venom">
+        <createTable tableName="term_approval_queue_scope" schemaName="venom_coding">
+            <column name="approval_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scope_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                schemaName="venom_coding"
+                tableName="term_approval_queue_scope"
+                columnNames="approval_id, scope_id"
+                constraintName="pk_taq_scope"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_scope"
+                baseColumnNames="approval_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="term_approval_queue"
+                referencedColumnNames="approval_id"
+                onDelete="CASCADE"
+                constraintName="fk_taq_scope_approval"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_scope"
+                baseColumnNames="scope_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="scope"
+                referencedColumnNames="scope_id"
+                constraintName="fk_taq_scope_scope"/>
+    </changeSet>
+
+    <changeSet id="00000000000007-03-create-term-approval-queue-translation" author="venom">
+        <createTable tableName="term_approval_queue_translation" schemaName="venom_coding">
+            <column name="approval_translation_id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="approval_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="language" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="translation_type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="translated_term" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_translation"
+                baseColumnNames="approval_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="term_approval_queue"
+                referencedColumnNames="approval_id"
+                onDelete="CASCADE"
+                constraintName="fk_taq_tr_approval"/>
+
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue_translation" indexName="idx_taq_tr_approval_id">
+            <column name="approval_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="00000000000007-04-create-term-approval-queue-relation" author="venom">
+        <createTable tableName="term_approval_queue_relation" schemaName="venom_coding">
+            <column name="approval_relation_id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="approval_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="relation_type_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="linked_term_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_relation"
+                baseColumnNames="approval_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="term_approval_queue"
+                referencedColumnNames="approval_id"
+                onDelete="CASCADE"
+                constraintName="fk_taq_rel_approval"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_relation"
+                baseColumnNames="relation_type_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="relation_type"
+                referencedColumnNames="relation_type_id"
+                constraintName="fk_taq_rel_relation_type"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_relation"
+                baseColumnNames="linked_term_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_taq_rel_linked_term"/>
+
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue_relation" indexName="idx_taq_rel_approval_id">
+            <column name="approval_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="00000000000007-05-create-term-approval-queue-taxonomy" author="venom">
+        <!-- NEW TABLE -->
+        <createTable tableName="term_approval_queue_taxonomy" schemaName="venom_coding">
+            <column name="approval_id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Nullable, because not every term will have taxonomy -->
+            <column name="class_id" type="BIGINT"/>
+            <column name="order_id" type="BIGINT"/>
+            <column name="family_id" type="BIGINT"/>
+            <column name="genus_id" type="BIGINT"/>
+            <column name="species_node_id" type="BIGINT"/>
+        </createTable>
+
+        <!-- NEW FK: approval_id -> term_approval_queue.approval_id -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_taxonomy"
+                baseColumnNames="approval_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="term_approval_queue"
+                referencedColumnNames="approval_id"
+                onDelete="CASCADE"
+                constraintName="fk_taq_tax_approval"/>
+
+        <!-- NEW FKs: taxonomy nodes -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_taxonomy"
+                baseColumnNames="class_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_taq_tax_class"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_taxonomy"
+                baseColumnNames="order_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_taq_tax_order"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_taxonomy"
+                baseColumnNames="family_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_taq_tax_family"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_taxonomy"
+                baseColumnNames="genus_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_taq_tax_genus"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="term_approval_queue_taxonomy"
+                baseColumnNames="species_node_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_taq_tax_species"/>
+
+        <!-- NEW indexes (optional but useful) -->
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue_taxonomy" indexName="idx_taq_tax_class_id">
+            <column name="class_id"/>
+        </createIndex>
+
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue_taxonomy" indexName="idx_taq_tax_species_node_id">
+            <column name="species_node_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="00000000000007-06-add-taxonomy-fallback-names" author="venom">
+
+        <addColumn schemaName="venom_coding" tableName="term_approval_queue_taxonomy">
+            <column name="class_scientific_name" type="VARCHAR(255)"/>
+            <column name="order_scientific_name" type="VARCHAR(255)"/>
+            <column name="family_scientific_name" type="VARCHAR(255)"/>
+            <column name="genus_scientific_name" type="VARCHAR(255)"/>
+            <column name="species_scientific_name" type="VARCHAR(255)"/>
+        </addColumn>
+
+        <!-- Optional indexes for searching by fallback names -->
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue_taxonomy" indexName="idx_taq_tax_class_name">
+            <column name="class_scientific_name"/>
+        </createIndex>
+
+        <createIndex schemaName="venom_coding" tableName="term_approval_queue_taxonomy" indexName="idx_taq_tax_species_name">
+            <column name="species_scientific_name"/>
+        </createIndex>
+
+    </changeSet>
+
+
+</databaseChangeLog>

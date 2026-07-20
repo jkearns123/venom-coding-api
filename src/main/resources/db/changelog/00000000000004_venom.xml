@@ -1,0 +1,917 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <property name="schemaName" value="venom_coding"/>
+
+    <!-- 0004-01: TERM -->
+    <changeSet id="0004-01-create-term" author="avobyte">
+        <createTable tableName="term" schemaName="${schemaName}">
+            <column name="term_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_release_code" type="varchar(10)"/>
+        </createTable>
+    </changeSet>
+
+    <!-- 0004-02: SCOPE-->
+    <changeSet id="0004-02-create-scope" author="avobyte">
+        <createTable tableName="scope" schemaName="${schemaName}">
+            <column name="scope_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="varchar(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 0004-03: TERM_SCOPE -->
+    <changeSet id="0004-03-create-term-scope" author="avobyte">
+        <createTable tableName="term_scope" schemaName="${schemaName}">
+            <column name="term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scope_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                schemaName="${schemaName}"
+                tableName="term_scope"
+                columnNames="term_id, scope_id"
+                constraintName="pk_term_scope"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_scope"
+                baseColumnNames="term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_term_scope_term"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_scope"
+                baseColumnNames="scope_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="scope"
+                referencedColumnNames="scope_id"
+                constraintName="fk_term_scope_scope"/>
+    </changeSet>
+
+    <!-- 0004-04: RELEASE -->
+    <changeSet id="0004-04-create-release" author="avobyte">
+        <createTable tableName="release" schemaName="${schemaName}">
+            <column name="release_code" type="varchar(10)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="description" type="varchar(500)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 0004-05: add FK after both tables exist -->
+    <changeSet id="0004-05-add-term-release-fk" author="avobyte">
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term"
+                baseColumnNames="first_release_code"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="release"
+                referencedColumnNames="release_code"
+                constraintName="fk_term_release"/>
+    </changeSet>
+
+    <!-- 0004-06: SUBSET -->
+    <changeSet id="0004-06-create-subset" author="avobyte">
+        <createTable tableName="subset" schemaName="${schemaName}">
+            <column name="subset_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 0004-07: TERM_SUBSET -->
+    <changeSet id="0004-07-create-term-subset" author="avobyte">
+        <createTable tableName="term_subset" schemaName="${schemaName}">
+            <column name="term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subset_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey
+                schemaName="${schemaName}"
+                tableName="term_subset"
+                columnNames="term_id, subset_id"
+                constraintName="pk_term_subset"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_subset"
+                baseColumnNames="term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_term_subset_term"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_subset"
+                baseColumnNames="subset_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="subset"
+                referencedColumnNames="subset_id"
+                constraintName="fk_term_subset_subset"/>
+    </changeSet>
+
+    <!-- 0004-08: SPECIES_BREED_MAP -->
+    <changeSet id="0004-08-create-species-breed-map" author="avobyte">
+        <createTable tableName="species_breed_map" schemaName="${schemaName}">
+            <column name="species_breed_map_id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="species_term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="breed_term_id" type="bigint"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="species_breed_map"
+                baseColumnNames="species_term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_species_breed_species_term"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="species_breed_map"
+                baseColumnNames="breed_term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_species_breed_breed_term"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <!-- 0004-09: TERM_TRANSLATION -->
+    <changeSet id="0004-09-create-term-translation" author="avobyte">
+        <createTable tableName="term_translation" schemaName="${schemaName}">
+            <column name="term_translation_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reference_term_name" type="varchar(255)"/>
+            <column name="reference_term_label_naming_conv" type="varchar(255)"/>
+            <column name="translated_label" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="label_type" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="culture" type="varchar(20)"/>
+            <column name="naming_convention" type="varchar(255)"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_translation"
+                baseColumnNames="term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_term_translation_term"/>
+    </changeSet>
+
+    <!-- 0004-10: RELATION_TYPE -->
+    <changeSet id="0004-10-create-relation-type" author="avobyte">
+        <createTable tableName="relation_type" schemaName="${schemaName}">
+            <column name="relation_type_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 0004-11: TERM_RELATION -->
+    <changeSet id="0004-11-create-term-relation" author="avobyte">
+        <createTable tableName="term_relation" schemaName="${schemaName}">
+            <column name="term_relation_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="from_term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="to_term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="relation_type_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_relation"
+                baseColumnNames="from_term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_term_relation_from_term"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_relation"
+                baseColumnNames="to_term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_term_relation_to_term"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_relation"
+                baseColumnNames="relation_type_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="relation_type"
+                referencedColumnNames="relation_type_id"
+                constraintName="fk_term_relation_relation_type"/>
+    </changeSet>
+
+    <!-- 0004-12: TAXON_RANK -->
+    <changeSet id="0004-12-create-taxon-rank" author="avobyte">
+        <createTable tableName="taxon_rank" schemaName="${schemaName}">
+            <column name="taxon_rank_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 0004-13: TAXONOMY -->
+    <changeSet id="0004-13-create-taxonomy" author="avobyte">
+        <createTable tableName="taxonomy" schemaName="${schemaName}">
+            <column name="taxonomy_id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="taxon_rank_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scientific_name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="parent_id" type="bigint"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="taxonomy"
+                baseColumnNames="taxon_rank_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxon_rank"
+                referencedColumnNames="taxon_rank_id"
+                constraintName="fk_taxonomy_rank"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="taxonomy"
+                baseColumnNames="parent_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_taxonomy_parent"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <!-- 0004-14: TERM_TAXON_MAP -->
+    <changeSet id="0004-14-create-term-taxon-map" author="avobyte">
+        <createTable tableName="term_taxon_map" schemaName="${schemaName}">
+            <column name="term_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="class_id" type="bigint"/>
+            <column name="order_id" type="bigint"/>
+            <column name="family_id" type="bigint"/>
+            <column name="genus_id" type="bigint"/>
+            <column name="species_node_id" type="bigint"/>
+        </createTable>
+
+        <addPrimaryKey
+                schemaName="${schemaName}"
+                tableName="term_taxon_map"
+                columnNames="term_id"
+                constraintName="pk_term_taxon_map"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_taxon_map"
+                baseColumnNames="term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_term_taxon_map_term"/>
+
+        <!-- FK from each taxon-level column to TAXONOMY -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_taxon_map"
+                baseColumnNames="class_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_term_taxon_map_class"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_taxon_map"
+                baseColumnNames="order_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_term_taxon_map_order"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_taxon_map"
+                baseColumnNames="family_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_term_taxon_map_family"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_taxon_map"
+                baseColumnNames="genus_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_term_taxon_map_genus"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="term_taxon_map"
+                baseColumnNames="species_node_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="taxonomy"
+                referencedColumnNames="taxonomy_id"
+                constraintName="fk_term_taxon_map_species"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <!-- 0004-20: Indexes requested -->
+    <changeSet id="0004-20-create-indexes" author="avobyte">
+        <!-- term_scope(term_id) and (scope_id) -->
+        <createIndex
+                indexName="idx_term_scope_term_id"
+                schemaName="${schemaName}"
+                tableName="term_scope">
+            <column name="term_id"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_term_scope_scope_id"
+                schemaName="${schemaName}"
+                tableName="term_scope">
+            <column name="scope_id"/>
+        </createIndex>
+
+        <!-- term_subset(term_id) and (subset_id) -->
+        <createIndex
+                indexName="idx_term_subset_term_id"
+                schemaName="${schemaName}"
+                tableName="term_subset">
+            <column name="term_id"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_term_subset_subset_id"
+                schemaName="${schemaName}"
+                tableName="term_subset">
+            <column name="subset_id"/>
+        </createIndex>
+
+        <!-- term_translation(term_id) -->
+        <createIndex
+                indexName="idx_term_translation_term_id"
+                schemaName="${schemaName}"
+                tableName="term_translation">
+            <column name="term_id"/>
+        </createIndex>
+
+        <!-- term_relation(from_term_id), (to_term_id) -->
+        <createIndex
+                indexName="idx_term_relation_from_term_id"
+                schemaName="${schemaName}"
+                tableName="term_relation">
+            <column name="from_term_id"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_term_relation_to_term_id"
+                schemaName="${schemaName}"
+                tableName="term_relation">
+            <column name="to_term_id"/>
+        </createIndex>
+
+        <!-- term_taxon_map(term_id) -->
+        <createIndex
+                indexName="idx_term_taxon_map_term_id"
+                schemaName="${schemaName}"
+                tableName="term_taxon_map">
+            <column name="term_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="0004-26-release-created-at" author="avobyte">
+        <addColumn tableName="release" schemaName="${schemaName}">
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="NOW()">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+
+
+    <!-- 0004-21: Data load -->
+    <changeSet id="0004-21-load data" author="avobyte">
+        <loadData schemaName="${schemaName}" tableName="release" file="db/changelog/data/release.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="release_code" type="STRING"/>
+            <column name="description" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="term" file="db/changelog/data/term.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="term_id" type="NUMERIC"/>
+            <column name="name" type="STRING"/>
+            <column name="active" type="BOOLEAN"/>
+            <column name="first_release_code" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="scope" file="db/changelog/data/scope.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="scope_id" type="NUMERIC"/>
+            <column name="code" type="STRING"/>
+            <column name="name" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="subset" file="db/changelog/data/subset.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="subset_id" type="NUMERIC"/>
+            <column name="name" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="taxon_rank" file="db/changelog/data/taxon_rank.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="taxon_rank_id" type="NUMERIC"/>
+            <column name="name" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="taxonomy" file="db/changelog/data/taxonomy.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="taxonomy_id" type="NUMERIC"/>
+            <column name="taxon_rank_id" type="NUMERIC"/>
+            <column name="scientific_name" type="STRING"/>
+            <column name="parent_id" type="NUMERIC"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="relation_type" file="db/changelog/data/relation_type.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="relation_type_id" type="NUMERIC"/>
+            <column name="name" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="term_scope" file="db/changelog/data/term_scope.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="term_id" type="NUMERIC"/>
+            <column name="scope_id" type="NUMERIC"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="term_subset" file="db/changelog/data/term_subset.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="term_id" type="NUMERIC"/>
+            <column name="subset_id" type="NUMERIC"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="species_breed_map" file="db/changelog/data/species_breed_map.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="species_term_id" type="NUMERIC"/>
+            <column name="breed_term_id" type="NUMERIC"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="term_translation" file="db/changelog/data/term_translation.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="term_translation_id" type="NUMERIC"/>
+            <column name="term_id" type="NUMERIC"/>
+            <column name="reference_term_name" type="STRING"/>
+            <column name="reference_term_label_naming_conv" type="STRING"/>
+            <column name="translated_label" type="STRING"/>
+            <column name="label_type" type="STRING"/>
+            <column name="culture" type="STRING"/>
+            <column name="naming_convention" type="STRING"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="term_relation" file="db/changelog/data/term_relation.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="term_relation_id" type="NUMERIC"/>
+            <column name="from_term_id" type="NUMERIC"/>
+            <column name="to_term_id" type="NUMERIC"/>
+            <column name="relation_type_id" type="NUMERIC"/>
+        </loadData>
+        <loadData schemaName="${schemaName}" tableName="term_taxon_map" file="db/changelog/data/term_taxon_map.csv" separator="|" headerRow="true" encoding="UTF-8">
+            <column name="term_id" type="NUMERIC"/>
+            <column name="class_id" type="NUMERIC"/>
+            <column name="order_id" type="NUMERIC"/>
+            <column name="family_id" type="NUMERIC"/>
+            <column name="genus_id" type="NUMERIC"/>
+            <column name="species_node_id" type="NUMERIC"/>
+        </loadData>
+    </changeSet>
+
+    <!-- 0004-30: TERM sequence for app inserts -->
+    <changeSet id="0004-30-create-term-seq" author="avobyte">
+        <createSequence
+                catalogName="${schemaName}"
+                schemaName="${schemaName}"
+                sequenceName="term_seq"
+                startValue="1"
+                incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="0004-31-default-term-id-nextval" author="avobyte">
+        <addDefaultValue
+                schemaName="${schemaName}"
+                tableName="term"
+                columnName="term_id"
+                defaultValueComputed="nextval('${schemaName}.term_seq')"/>
+    </changeSet>
+
+    <changeSet id="0004-32-bump-term-seq" author="avobyte">
+        <sql>
+            SELECT setval(
+            'venom_coding.term_seq',
+            COALESCE((SELECT MAX(term_id) FROM venom_coding.term), 0) + 1,
+            false
+            );
+        </sql>
+    </changeSet>
+
+
+    <changeSet id="0004-22-venom evidence" author="avobyte">
+
+        <!-- Table for citations -->
+        <createTable tableName="evidence_article">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- e.g. 'Breed health', 'General health', 'Cardiovascular disorders' -->
+            <column name="category" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Paper title -->
+            <column name="title" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Full formatted citation (authors, year, journal, etc.) -->
+            <column name="citation" type="VARCHAR(1000)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- DOI / URL / PDF link -->
+            <column name="reference_link" type="VARCHAR(1000)"/>
+            <column name="start_date" type="DATE" defaultValueComputed="now()"/>
+            <column name="end_date" type="DATE"/>
+        </createTable>
+
+        <!-- Breed health -->
+        <insert tableName="evidence_article">
+            <column name="category" value="Breed health"/>
+            <column name="title" value="Labrador retrievers under primary veterinary care in the UK: demography, mortality and disorders"/>
+            <column name="citation"
+                    value="McGreevy PD, Wilson BJ, Mansfield CS, Church DB, Brodbelt DC, Dhand N, Soares Magalhaes RJ, O’Neill DG (2018) Canine Genetics and Epidemiology."/>
+            <column name="reference_link"
+                    value="https://cgejournal.biomedcentral.com/articles/10.1186/s40575-018-0064-x"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="Breed health"/>
+            <column name="title" value="Demography and disorders of the French Bulldog population under primary veterinary care in the UK in 2013"/>
+            <column name="citation"
+                    value="O’Neill DG, Baral L, Church DB, Brodbelt DC, Packer RMA (2018) Canine Genetics and Epidemiology 5:3."/>
+            <column name="reference_link"
+                    value="https://cgejournal.biomedcentral.com/articles/10.1186/s40575-018-0057-9"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="Breed health"/>
+            <column name="title" value="Border Terriers under primary veterinary care in England: demography and disorders"/>
+            <column name="citation"
+                    value="O’Neill DG, Darwent EC, Church DB, Brodbelt DC (2017) Canine Genetics and Epidemiology 4:15."/>
+            <column name="reference_link"
+                    value="https://cgejournal.biomedcentral.com/articles/10.1186/s40575-017-0055-3"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="Breed health"/>
+            <column name="title" value="Rottweilers under primary veterinary care in the UK: demography, mortality and disorders"/>
+            <column name="citation"
+                    value="O’Neill DG, Yin Seah W, Church DB, Brodbelt DC (2017) Canine Genetics and Epidemiology 4:13."/>
+            <column name="reference_link"
+                    value="https://cgejournal.biomedcentral.com/articles/10.1186/s40575-017-0051-7"/>
+        </insert>
+
+        <!-- General health -->
+        <insert tableName="evidence_article">
+            <column name="category" value="General health"/>
+            <column name="title"
+                    value="Mortality resulting from undesirable behaviours in dogs aged under three years attending primary-care veterinary practices in England"/>
+            <column name="citation"
+                    value="Boyd C, Jarvis S, McGreevy P, Heath S, Church D, Brodbelt D, O’Neill DG (2018) Animal Welfare."/>
+            <column name="reference_link"
+                    value="https://www.ingentaconnect.com/contentone/ufaw/aw/2018/00000027/00000003/art00006"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="General health"/>
+            <column name="title"
+                    value="Epidemiology of Road Traffic Accidents in Cats attending emergency-care practices in the UK"/>
+            <column name="citation"
+                    value="Conroy M, O’Neill DG, Boag A, Church DB, Brodbelt DC (2018) Journal of Small Animal Practice."/>
+            <column name="reference_link"
+                    value="https://onlinelibrary.wiley.com/doi/full/10.1111/jsap.12941"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="General health"/>
+            <column name="title"
+                    value="Mortality due to trauma in cats attending veterinary practices in central and south-east England"/>
+            <column name="citation"
+                    value="McDonald JL, Cleasby LR, Brodbelt DC, Church DB, O’Neill DG (2017) Journal of Small Animal Practice. DOI:10.1111/jsap.12716."/>
+            <column name="reference_link"
+                    value="http://onlinelibrary.wiley.com/doi/10.1111/jsap.12716/abstract"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="General health"/>
+            <column name="title"
+                    value="Prevalence of disorders recorded in cats attending primary-care veterinary practices in England"/>
+            <column name="citation"
+                    value="O’Neill DG, Church DB, McGreevy PD, Thomson PC, Brodbelt DC (2014) Veterinary Journal."/>
+            <column name="reference_link"
+                    value="http://researchonline.rvc.ac.uk/8593"/>
+        </insert>
+
+        <!-- Cardiovascular disorders -->
+        <insert tableName="evidence_article">
+            <column name="category" value="Cardiovascular disorders"/>
+            <column name="title"
+                    value="Prognostic factors in dogs with presumed degenerative mitral valve disease attending primary‐care veterinary practices in the United Kingdom"/>
+            <column name="citation"
+                    value="Mattin MJ, Boswood A, Church DB, Brodbelt DC (2018) Journal of Veterinary Internal Medicine."/>
+            <column name="reference_link"
+                    value="https://onlinelibrary.wiley.com/doi/abs/10.1111/jvim.15251"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="Cardiovascular disorders"/>
+            <column name="title"
+                    value="Degenerative mitral valve disease: Survival of dogs attending primary-care practice in England"/>
+            <column name="citation"
+                    value="Mattin MJ, Boswood A, Church DB, McGreevy PD, O’Neill DG, Thomson PC, Brodbelt DC (2015) Preventive Veterinary Medicine."/>
+            <column name="reference_link"
+                    value="http://researchonline.rvc.ac.uk/9272/"/>
+        </insert>
+
+        <insert tableName="evidence_article">
+            <column name="category" value="Cardiovascular disorders"/>
+            <column name="title"
+                    value="Prevalence of and risk factors for degenerative Mitral Valve disease in dogs attending primary-care veterinary practices in England"/>
+            <column name="citation"
+                    value="Mattin MJ, Boswood A, Church DB, López-Alvarez J, McGreevy PD, O’Neill DG, Thomson PC, Brodbelt DC (2015) Journal of Veterinary Internal Medicine."/>
+            <column name="reference_link"
+                    value="http://onlinelibrary.wiley.com/doi/10.1111/jvim.12591/full"/>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="0004-23-create-access-request-document" author="avobyte">
+        <createTable tableName="access_request_document" schemaName="${schemaName}">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Binary data for PDF / JPG / PNG -->
+            <column name="data" type="bytea">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="file_name" type="varchar(255)"/>
+            <column name="content_type" type="varchar(100)"/>
+            <column name="size_bytes" type="bigint"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="0004-24-create-access-request" author="avobyte">
+        <createTable tableName="access_request" schemaName="${schemaName}">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="full_name" type="varchar(150)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="email" type="varchar(254)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="organisation" type="varchar(150)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="intended_use" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="access_type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="reason" type="varchar(300)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="access_start_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="access_end_date" type="date"/>
+
+            <column name="confirmed" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- created_at with DB default now(), matches @PrePersist usage -->
+            <column name="created_at" type="timestamp" defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Enum stored as VARCHAR, default PENDING -->
+            <column name="status" type="varchar(20)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Link to User.public_id (Postgres uuid) -->
+            <column name="user_public_id" type="uuid"/>
+
+            <!-- FK to access_request_document -->
+            <column name="document_id" type="bigint"/>
+        </createTable>
+
+        <!-- FK: access_request.document_id -> access_request_document.id -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="access_request"
+                baseColumnNames="document_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="access_request_document"
+                referencedColumnNames="id"
+                constraintName="fk_access_request_document"/>
+
+        <!-- Helpful indexes -->
+        <createIndex
+                indexName="idx_access_request_status"
+                schemaName="${schemaName}"
+                tableName="access_request">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_access_request_user_public_id"
+                schemaName="${schemaName}"
+                tableName="access_request">
+            <column name="user_public_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="0004-25-create-file-asset" author="avobyte">
+        <createTable tableName="file_asset" schemaName="${schemaName}">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="file_name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="mime_type" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="file_size_bytes" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Raw file data -->
+            <column name="data" type="bytea">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Optional classification, e.g. LOGO, AGREEMENT, HELP_DOC -->
+            <column name="category" type="varchar(50)"/>
+
+            <!-- Free-text description -->
+            <column name="description" type="text"/>
+
+            <!-- Can later be linked to user.id -->
+            <column name="uploaded_by" type="bigint"/>
+
+            <!-- Matches LocalDateTime in entity -->
+            <column name="uploaded_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Active flag, default true -->
+            <column name="active" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Sequences -->
+    <changeSet id="0004-27-create-term-translation-relation-seq" author="avobyte">
+        <createSequence
+                catalogName="${schemaName}"
+                schemaName="${schemaName}"
+                sequenceName="term_translation_seq"
+                startValue="1"
+                incrementBy="1"/>
+
+        <createSequence
+                catalogName="${schemaName}"
+                schemaName="${schemaName}"
+                sequenceName="term_relation_seq"
+                startValue="1"
+                incrementBy="1"/>
+    </changeSet>
+    <!-- 0004-28: Default PK values to nextval(...) so DB can generate IDs when omitted -->
+    <changeSet id="0004-28-default-nextval-term-translation-relation" author="avobyte">
+        <addDefaultValue
+                schemaName="${schemaName}"
+                tableName="term_translation"
+                columnName="term_translation_id"
+                defaultValueComputed="nextval('${schemaName}.term_translation_seq')"/>
+
+        <addDefaultValue
+                schemaName="${schemaName}"
+                tableName="term_relation"
+                columnName="term_relation_id"
+                defaultValueComputed="nextval('${schemaName}.term_relation_seq')"/>
+    </changeSet>
+
+    <!-- 0004-29: Bump sequences to max(id)+1 to avoid clashes with existing CSV-loaded IDs -->
+    <changeSet id="0004-29-bump-term-translation-relation-seq" author="avobyte">
+        <sql>
+            SELECT setval(
+            'venom_coding.term_translation_seq',
+            COALESCE((SELECT MAX(term_translation_id) FROM venom_coding.term_translation), 0) + 1,
+            false
+            );
+
+            SELECT setval(
+            'venom_coding.term_relation_seq',
+            COALESCE((SELECT MAX(term_relation_id) FROM venom_coding.term_relation), 0) + 1,
+            false
+            );
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

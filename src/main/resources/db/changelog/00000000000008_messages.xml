@@ -1,0 +1,152 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+          http://www.liquibase.org/xml/ns/dbchangelog
+          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <!-- Sequences -->
+    <changeSet id="20260117-01-create-message-seq" author="avobyte">
+        <createSequence
+                catalogName="venom_coding"
+                schemaName="venom_coding"
+                sequenceName="message_seq"
+                startValue="1"
+                incrementBy="1"/>
+    </changeSet>
+
+    <changeSet id="20260117-02-create-user-message-seq" author="avobyte">
+        <createSequence
+                catalogName="venom_coding"
+                schemaName="venom_coding"
+                sequenceName="user_message_seq"
+                startValue="1"
+                incrementBy="1"/>
+    </changeSet>
+
+    <!-- MESSAGE TABLE -->
+    <changeSet id="20260117-03-create-message-table" author="avobyte">
+        <createTable tableName="message" schemaName="venom_coding">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_message"/>
+            </column>
+            <column name="title" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="content" type="VARCHAR(4000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="message_type" type="VARCHAR(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="severity" type="VARCHAR(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="target_user_id" type="BIGINT"/>
+            <column name="target_role" type="VARCHAR(100)"/>
+            <column name="is_global" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by_user_id" type="BIGINT"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="valid_from" type="TIMESTAMP"/>
+            <column name="valid_to" type="TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="message"
+                baseColumnNames="target_user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_message_target_user"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="message"
+                baseColumnNames="created_by_user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_message_created_by_user"/>
+    </changeSet>
+
+    <!-- USER_MESSAGE TABLE -->
+    <changeSet id="20260117-04-create-user-message-table" author="avobyte">
+        <createTable tableName="user_message" schemaName="venom_coding">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_user_message"/>
+            </column>
+            <column name="message_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_read" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_dismissed" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="read_at" type="TIMESTAMP"/>
+            <column name="dismissed_at" type="TIMESTAMP"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="user_message"
+                baseColumnNames="message_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="message"
+                referencedColumnNames="id"
+                constraintName="fk_user_message_message"/>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="user_message"
+                baseColumnNames="user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_user_message_user"/>
+
+        <createIndex
+                indexName="idx_user_message_user_read"
+                tableName="user_message"
+                schemaName="venom_coding">
+            <column name="user_id"/>
+            <column name="is_read"/>
+            <column name="is_dismissed"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20260302-01-add-message-access-request-id" author="avobyte">
+        <addColumn tableName="message" schemaName="venom_coding">
+            <column name="access_request_id" type="BIGINT"/>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="message"
+                baseColumnNames="access_request_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="access_request"
+                referencedColumnNames="id"
+                constraintName="fk_message_access_request"/>
+    </changeSet>
+
+    <changeSet id="20260302-02-idx-message-access-request-id" author="avobyte">
+        <createIndex indexName="idx_message_access_request_id"
+                     tableName="message"
+                     schemaName="venom_coding">
+            <column name="access_request_id"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <property name="schemaName" value="venom_coding"/>
+
+    <!-- 0006-01: sequence for suggestion.id -->
+    <changeSet id="0006-01-create-suggestion-seq" author="avobyte">
+        <createSequence
+                sequenceName="suggestion_seq"
+                incrementBy="1"
+                startValue="1"
+                schemaName="${schemaName}"/>
+    </changeSet>
+
+    <!-- 0006-02: sequence for suggestion_document.id -->
+    <changeSet id="0006-02-create-suggestion-document-seq" author="avobyte">
+        <createSequence
+                sequenceName="suggestion_document_seq"
+                incrementBy="1"
+                startValue="1"
+                schemaName="${schemaName}"/>
+    </changeSet>
+
+    <!-- 0006-03: SUGGESTION -->
+    <changeSet id="0006-03-create-suggestion" author="avobyte">
+        <createTable tableName="suggestion" schemaName="${schemaName}">
+            <column name="id" type="bigint"
+                    defaultValueSequenceNext="suggestion_seq">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <!-- Optional link to an existing VeNom term -->
+            <column name="term_id" type="bigint"/>
+
+            <!-- SuggestionType enum as VARCHAR -->
+            <column name="request_type" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- SuggestionStatus enum as VARCHAR; default SUBMITTED -->
+            <column name="status" type="varchar(30)" defaultValue="SUBMITTED">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Proposed term meta (optional) -->
+            <column name="proposed_term_name" type="varchar(255)"/>
+
+            <!-- Species / scope (free text, mirrors entity) -->
+            <column name="species" type="varchar(100)"/>
+            <column name="scope" type="varchar(150)"/>
+
+            <!-- Requestor UX-level details -->
+            <column name="requestor_role" type="varchar(150)"/>
+            <column name="organisation" type="varchar(255)"/>
+
+            <!-- LOB text fields -->
+            <column name="detailed_description" type="varchar(2000)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="clinical_references" type="varchar(600)"/>
+
+            <!-- Optional link to authenticated User -->
+            <column name="requestor_user_id" type="bigint"/>
+
+            <!-- Submission timestamp; DB default now() for safety -->
+            <column name="submitted_at" type="timestamp"
+                    defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- FK: suggestion.term_id -> term.term_id -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="suggestion"
+                baseColumnNames="term_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="term"
+                referencedColumnNames="term_id"
+                constraintName="fk_suggestion_term"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+
+        <!-- FK: suggestion.requestor_user_id -> user.id -->
+        <!-- If your user table name is different, adjust referencedTableName -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="suggestion"
+                baseColumnNames="requestor_user_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_suggestion_requestor_user"
+                deferrable="true"
+                initiallyDeferred="true"
+                onDelete="SET NULL"/>
+
+        <!-- Helpful indexes -->
+        <createIndex
+                indexName="idx_suggestion_term_id"
+                schemaName="${schemaName}"
+                tableName="suggestion">
+            <column name="term_id"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_suggestion_requestor_user_id"
+                schemaName="${schemaName}"
+                tableName="suggestion">
+            <column name="requestor_user_id"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_suggestion_status"
+                schemaName="${schemaName}"
+                tableName="suggestion">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex
+                indexName="idx_suggestion_submitted_at"
+                schemaName="${schemaName}"
+                tableName="suggestion">
+            <column name="submitted_at"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- 0006-04: SUGGESTION_DOCUMENT -->
+    <changeSet id="0006-04-create-suggestion-document" author="avobyte">
+        <createTable tableName="suggestion_document" schemaName="${schemaName}">
+            <column name="id" type="bigint"
+                    defaultValueSequenceNext="suggestion_document_seq">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="suggestion_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="file_name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="mime_type" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="file_size_bytes" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <!-- Raw file data -->
+            <column name="data" type="bytea">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="uploaded_at" type="timestamp"
+                    defaultValueComputed="now()">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- FK: suggestion_document.suggestion_id -> suggestion.id -->
+        <addForeignKeyConstraint
+                baseTableSchemaName="${schemaName}"
+                baseTableName="suggestion_document"
+                baseColumnNames="suggestion_id"
+                referencedTableSchemaName="${schemaName}"
+                referencedTableName="suggestion"
+                referencedColumnNames="id"
+                constraintName="fk_suggestion_document_suggestion"
+                onDelete="CASCADE"/>
+
+        <!-- Index for fast lookups by suggestion -->
+        <createIndex
+                indexName="idx_suggestion_document_suggestion_id"
+                schemaName="${schemaName}"
+                tableName="suggestion_document">
+            <column name="suggestion_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20260116-01-add-suggestion-review-fields" author="avobyte">
+
+        <addColumn tableName="suggestion">
+            <column name="reviewed_by_user_id" type="BIGINT"/>
+            <column name="reviewed_at" type="TIMESTAMP"/>
+            <column name="review_notes" type="VARCHAR(4000)"/>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                baseTableSchemaName="venom_coding"
+                baseTableName="suggestion"
+                baseColumnNames="reviewed_by_user_id"
+                referencedTableSchemaName="venom_coding"
+                referencedTableName="user"
+        referencedColumnNames="id"
+        constraintName="fk_suggestion_reviewed_by_user"/>
+    </changeSet>
+
+
+</databaseChangeLog>

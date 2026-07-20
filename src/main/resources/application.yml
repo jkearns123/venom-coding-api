@@ -1,0 +1,56 @@
+logging:
+  level:
+    ROOT: INFO
+    org.hibernate.SQL: DEBUG
+    com.venomcoding.venom_coding_api: DEBUG
+    #org.hibernate.type.descriptor.sql.BasicBinder: trace #TODO: Remove after development
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: venom-coding-api
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      poolName: Hikari
+      auto-commit: false
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: deferred
+  jpa:
+    show-sql: true #TODO: Remove after development
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: venom_coding
+#        format_sql: true #TODO: Remove after development
+  liquibase:
+    contexts: dev
+    change-log: classpath:db/changelog/master.xml
+    default-schema: venom_coding
+    liquibase-schema: public #TODO: Remove the liquibase-schema: public, this was inserted so that <changeSet id="0000-create-schema" in master file could work
+    enabled: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+server:
+  port: 8080
+
+okta:
+  oauth2:
+    issuer: https://dev-ocg86juo0np1wfqm.us.auth0.com/
+    client-id: ${AUTH0_CLIENT_ID}
+    client-secret: ${AUTH0_CLIENT_SECRET}
+
+application:
+  auth0:
+    role-admin-id: rol_csccbAamQr8iwONO
+    role-user-id: rol_jQyI2HrWgCegioXb
+    role-guest-id: rol_xefguqDT1MsW3UW3
+

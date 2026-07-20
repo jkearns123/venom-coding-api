@@ -1,0 +1,692 @@
+﻿taxonomy_id|taxon_rank_id|scientific_name|parent_id
+1|1|Amphibia|
+2|1|Aves|
+3|1|Mammalia|
+4|1|Actinopterygii|
+5|1|Reptilia|
+8|2|Psittaciformes|2
+9|2|Galliformes|2
+10|2|Anseriformes|2
+11|2|Artiodactyla|3
+12|2|Carnivora|3
+13|2|Perissodactyla|3
+14|2|Cypriniformes|4
+15|2|Lagomorpha|3
+16|2|Squamata|5
+17|2|Testudines|5
+18|2|Rodentia|3
+19|2|Eulipotyphla|3
+20|2|Primates|3
+21|2|Didelphimorphia|3
+22|2|Diprotodontia|3
+23|2|Crocodylia|5
+24|2|Anura|1
+25|2|Caudata|1
+26|2|Gymnophiona|1
+27|2|Passeriformes|2
+28|2|Bucerotiformes|2
+29|2|Apodiformes|2
+30|2|Columbiformes|2
+31|2|Palaeognathae|2
+32|2|Accipitriformes|2
+33|2|Falconiformes|2
+34|2|Strigiformes|2
+35|2|Cathartiformes|2
+36|2|Sphenisciformes|2
+37|2|Phoenicopteriformes|2
+38|2|Charadriiformes|2
+39|2|Pelecaniformes|2
+40|2|Piciformes|2
+71|3|Psittaculidae|8
+72|3|Phasianidae|9
+73|3|Cacatuidae|8
+74|3|Anatidae|10
+75|3|Camelidae|11
+76|3|Felidae|12
+77|3|Bovidae|11
+78|3|Canidae|12
+79|3|Equidae|13
+80|3|Mustelidae|12
+81|3|Cyprinidae|14
+82|3|Suidae|11
+83|3|Leporidae|15
+84|3|Iguanidae|16
+85|3|Emydidae|17
+86|3|Testudinidae|17
+87|3|Chinchillidae|18
+88|3|Sciuridae|18
+89|3|Muridae|18
+90|3|Caviidae|18
+91|3|Cricetidae|18
+92|3|Psittacidae|8
+93|3|Erinaceidae|19
+94|3|Agamidae|16
+95|3|Eublepharidae|16
+96|3|Cervidae|11
+97|3|Callitrichidae|20
+98|3|Octodontidae|18
+99|3|Nesomyidae|18
+100|3|Mephitidae|12
+101|3|Didelphidae|21
+102|3|Petauridae|22
+103|3|Macropodidae|22
+104|3|Herpestidae|12
+105|3|Procyonidae|12
+106|3|Alligatoridae|23
+107|3|Crocodylidae|23
+108|3|Crotaphytidae|16
+109|3|Varanidae|16
+110|3|Scincidae|16
+111|3|Gerrhosauridae|16
+112|3|Teiidae|16
+113|3|Chamaeleonidae|16
+114|3|Gekkonidae|16
+115|3|Diplodactylidae|16
+116|3|Sphaerodactylidae|16
+117|3|Aeluroscalabotidae|16
+118|3|Dactyloidae|16
+119|3|Corytophanidae|16
+120|3|Phrynosomatidae|16
+121|3|Lacertidae|16
+122|3|Anguidae|16
+123|3|Viperidae|16
+124|3|Colubridae|16
+125|3|Boidae|16
+126|3|Elapidae|16
+127|3|Pythonidae|16
+128|3|Antaresia|16
+129|3|Morelia|16
+130|3|Aspidites|16
+131|3|Simalia|16
+132|3|Lamprophiidae|16
+133|3|Xenopeltidae|16
+134|3|Geoemydidae|17
+135|3|Kinosternidae|17
+136|3|Chelydridae|17
+137|3|Carettochelyidae|17
+138|3|Trionychidae|17
+139|3|Ranidae|24
+140|3|Ceratophryidae|24
+141|3|Hylidae|24
+142|3|Salamandridae|25
+143|3|Ambystomatidae|25
+144|3|Fringillidae|27
+145|3|Corvidae|27
+146|3|Estrildidae|27
+147|3|Bucerotidae|28
+148|3|Sturnidae|27
+149|3|Muscicapidae|27
+150|3|Passeridae|27
+151|3|Hirundinidae|27
+152|3|Apodidae|29
+153|3|Turdidae|27
+154|3|Paridae|27
+155|3|Numididae|9
+156|3|Columbidae|30
+157|3|Dromaiidae|31
+158|3|Struthionidae|31
+159|3|Rheidae|31
+160|3|Accipitridae|32
+161|3|Falconidae|33
+162|3|Pandionidae|32
+163|3|Strigidae|34
+164|3|Tytonidae|34
+165|3|Cathartidae|35
+166|3|Spheniscidae|36
+167|3|Phoenicopteridae|37
+168|3|Laridae|38
+169|3|Ardeidae|39
+170|3|Picidae|40
+198|4|Melopsittacus|71
+199|4|Gallus|72
+200|4|Nymphicus|73
+201|4|Meleagris|72
+202|4|Anas|74
+203|4|Anser|74
+204|4|Cygnus|74
+205|4|Lama|75
+206|4|Felis|76
+207|4|Bos|77
+208|4|Canis|78
+209|4|Equus|79
+210|4|Mustela|80
+211|4|Carassius|81
+212|4|Cyprinus|81
+213|4|Capra|77
+214|4|Sus|82
+215|4|Oryctolagus|83
+216|4|Iguana|84
+217|4|Testudo|86
+218|4|Chinchilla|87
+219|4|Tamias|88
+220|4|Meriones|89
+221|4|Cavia|90
+222|4|Mesocricetus|91
+223|4|Mus|89
+224|4|Rattus|89
+225|4|Ovis|77
+226|4|Panthera|76
+227|4|Psittacus|92
+228|4|Amazona|92
+229|4|Ara|92
+230|4|Atelerix|93
+231|4|Erinaceus|93
+232|4|Pogona|94
+233|4|Eublepharis|95
+234|4|Callithrix|97
+235|4|Pachyuromys|89
+236|4|Octodon|98
+237|4|Phodopus|91
+238|4|Cricetulus|91
+239|4|Acomys|89
+240|4|Cricetomys|99
+241|4|Cynomys|88
+242|4|Mephitis|100
+243|4|Didelphis|101
+244|4|Petaurus|102
+245|4|Macropus|103
+246|4|Suricata|104
+247|4|Saguinus|97
+248|4|Nasua|105
+249|4|Procyon|105
+250|4|Alligator|106
+251|4|Caiman|106
+252|4|Osteolaemus|107
+253|4|Crocodylus|107
+254|4|Intellagama|94
+255|4|Physignathus|94
+256|4|Crotaphytus|108
+257|4|Chlamydosaurus|94
+258|4|Cyclura|84
+259|4|Dipsosaurus|84
+260|4|Ctenosaura|84
+261|4|Varanus|109
+262|4|Tiliqua|110
+263|4|Tribolonotus|110
+264|4|Eumeces|110
+265|4|Gerrhosaurus|111
+266|4|Salvator|112
+267|4|Uromastyx|94
+268|4|Acanthosaura|94
+269|4|Hydrosaurus|94
+270|4|Chamaeleo|113
+271|4|Kinyongia|113
+272|4|Trioceros|113
+273|4|Furcifer|113
+274|4|Correlophus|115
+275|4|Hemitheconyx|95
+276|4|Phelsuma|114
+277|4|Homopholis|114
+278|4|Holodactylus|95
+279|4|Ptenopus|114
+280|4|Goniurosaurus|114
+281|4|Hemidactylus|114
+282|4|Rhacodactylus|115
+283|4|Teratoscincus|116
+284|4|Gekko|114
+285|4|Uroplatus|114
+286|4|Aeluroscalabotes|117
+287|4|Anolis|118
+288|4|Sauromalus|84
+289|4|Agama|94
+290|4|Basiliscus|119
+291|4|Sceloporus|120
+292|4|Lacerta|121
+293|4|Phrynosoma|120
+294|4|Anguis|122
+295|4|Vipera|123
+296|4|Elaphe|124
+297|4|Boa|125
+298|4|Chilabothrus|125
+299|4|Corallus|125
+300|4|Eryx|125
+301|4|Epicrates|125
+302|4|Lichanura|125
+303|4|Naja|126
+304|4|Ophiophagus|126
+305|4|Pantherophis|124
+306|4|Thamnophis|124
+307|4|Lampropeltis|124
+308|4|Pituophis|124
+309|4|Python|127
+310|4|Morelia|127
+311|4|Malayopython|127
+312|4|Lamprophis|132
+313|4|Dispholidus|124
+314|4|Hydrodynastes|124
+315|4|Boiga|124
+316|4|Heterodon|124
+317|4|Dendroaspis|126
+318|4|Pseudonaja|126
+319|4|Agkistrodon|123
+320|4|Bothrops|123
+321|4|Bitis|123
+322|4|Crotalus|123
+323|4|Xenopeltis|133
+324|4|Stigmochelys|86
+325|4|Centrochelys|86
+326|4|Kinixys|86
+327|4|Chelonoidis|86
+328|4|Geochelone|86
+329|4|Malacochersus|86
+330|4|Gopherus|86
+331|4|Aldabrachelys|86
+332|4|Pyxis|86
+333|4|Manouria|86
+334|4|Terrapene|85
+335|4|Cuora|134
+336|4|Trachemys|85
+337|4|Graptemys|85
+338|4|Sternotherus|135
+339|4|Macrochelys|136
+340|4|Chelydra|136
+341|4|Carettochelys|137
+342|4|Malaclemys|85
+343|4|Pelodiscus|138
+344|4|Emys|85
+345|4|Pseudemys|85
+346|4|Clemmys|85
+347|4|Lithobates|139
+348|4|Ceratophrys|140
+349|4|Hyla|141
+350|4|Ranoidea|141
+351|4|Nyctimystes|141
+352|4|Cynops|142
+353|4|Ambystoma|143
+354|4|Serinus|144
+355|4|Corvus|145
+356|4|Lonchura|146
+357|4|Fringilla|144
+358|4|Erythrura|146
+359|4|Chloris|144
+360|4|Taeniopygia|146
+361|4|Carduelis|144
+362|4|Padda|146
+363|4|Acridotheres|148
+364|4|Coloeus|145
+365|4|Pica|145
+366|4|Erithacus|149
+367|4|Spinus|144
+368|4|Passer|150
+369|4|Sturnus|148
+370|4|Hirundo|151
+371|4|Apus|152
+372|4|Turdus|153
+373|4|Parus|154
+374|4|Pyrrhura|92
+375|4|Aratinga|92
+376|4|Guarouba|92
+377|4|Cyanoliseus|92
+378|4|Pionites|92
+379|4|Cacatua|73
+380|4|Eolophus|73
+381|4|Lophochroa|73
+382|4|Trichoglossus|71
+383|4|Agapornis|71
+384|4|Diopsittaca|92
+385|4|Anodorhynchus|92
+386|4|Psittacula|71
+387|4|Polytelis|71
+388|4|Myiopsitta|92
+389|4|Neophema|71
+390|4|Platycercus|71
+391|4|Cyanoramphus|71
+392|4|Poicephalus|92
+393|4|Eclectus|71
+394|4|Deroptyus|92
+395|4|Forpus|92
+396|4|Pionus|92
+397|4|Coracopsis|92
+398|4|Numida|155
+399|4|Perdix|72
+400|4|Pavo|72
+401|4|Coturnix|72
+402|4|Phasianus|72
+403|4|Columba|156
+404|4|Tetrao|72
+405|4|Dromaius|157
+406|4|Struthio|158
+407|4|Rhea|159
+408|4|Streptopelia|156
+409|4|Buteo|160
+410|4|Caracara|161
+411|4|Aquila|160
+412|4|Haliaeetus|160
+413|4|Terathopius|160
+414|4|Polemaetus|160
+415|4|Falco|161
+416|4|Circus|160
+417|4|Accipiter|160
+418|4|Parabuteo|160
+419|4|Milvus|160
+420|4|Pandion|162
+421|4|Bubo|163
+422|4|Tyto|164
+423|4|Athene|163
+424|4|Strix|163
+425|4|Asio|163
+426|4|Otus|163
+427|4|Pulsatrix|163
+428|4|Coragyps|165
+429|4|Gypaetus|160
+430|4|Neophron|160
+431|4|Gyps|160
+432|4|Gypohierax|160
+433|4|Cathartes|165
+434|4|Aix|74
+435|4|Cairina|74
+436|4|Branta|74
+453|5|Melopsittacus undulatus|198
+454|5|Gallus gallus domesticus|199
+455|5|Nymphicus hollandicus|200
+456|5|Meleagris gallopavo|201
+457|5|Lama pacos|205
+458|5|Lama guanicoe|205
+459|5|Lama glama|205
+460|5|Felis catus|206
+461|5|Bos taurus|207
+462|5|Canis lupus familiaris|208
+463|5|Equus africanus asinus|209
+464|5|Equus ferus caballus|209
+465|5|Mustela putorius furo|210
+466|5|Carassius auratus|211
+467|5|Cyprinus carpio|212
+468|5|Capra hircus|213
+469|5|Sus scrofa domesticus|214
+470|5|Oryctolagus cuniculus|215
+471|5|Iguana iguana|216
+472|5|Chinchilla lanigera|218
+473|5|Cavia porcellus|221
+474|5|Mesocricetus auratus|222
+475|5|Mus musculus|223
+476|5|Rattus norvegicus|224
+477|5|Ovis aries|225
+478|5|Canis lupus|208
+479|5|Panthera leo|226
+480|5|Psittacus erithacus|227
+481|5|Atelerix albiventris|230
+482|5|Erinaceus europaeus|231
+483|5|Pogona vitticeps|232
+484|5|Eublepharis macularius|233
+485|5|Testudo hermanni|217
+486|5|Testudo marginata|217
+487|5|Testudo horsfieldii|217
+488|5|Testudo graeca|217
+489|5|Callithrix jacchus|234
+490|5|Pachyuromys duprasis|235
+491|5|Octodon degus|236
+492|5|Meriones unguiculatus|220
+493|5|Phodopus campbelli|237
+494|5|Cricetulus griseus|238
+495|5|Phodopus roborovskii|237
+496|5|Phodopus sungorus|237
+497|5|Mus minutoides|223
+498|5|Acomys cahirinus|239
+499|5|Cricetomys gambianus|240
+500|5|Cynomys ludovicianus|241
+501|5|Didelphis marsupialis|243
+502|5|Didelphis virginiana|243
+503|5|Petaurus breviceps|244
+504|5|Suricata suricatta|246
+505|5|Procyon lotor|249
+506|5|Alligator mississippiensis|250
+507|5|Osteolaemus tetraspis|252
+508|5|Crocodylus johnstoni|253
+509|5|Crocodylus niloticus|253
+510|5|Crocodylus porosus|253
+511|5|Pogona henrylawsoni|232
+512|5|Intellagama lesueurii|254
+513|5|Physignathus cocincinus|255
+514|5|Crotaphytus collaris|256
+515|5|Chlamydosaurus kingii|257
+516|5|Cyclura cornuta|258
+517|5|Dipsosaurus dorsalis|259
+518|5|Varanus exanthematicus|261
+519|5|Varanus salvator|261
+520|5|Varanus varius|261
+521|5|Varanus prasinus|261
+522|5|Varanus acanthurus|261
+523|5|Tiliqua scincoides|262
+524|5|Tribolonotus gracilis|263
+525|5|Eumeces schneiderii|264
+526|5|Gerrhosaurus major|265
+527|5|Salvator merianae|266
+528|5|Acanthosaura capra|268
+529|5|Hydrosaurus pustulatus|269
+530|5|Chamaeleo chamaeleon|270
+531|5|Kinyongia fischeri|271
+532|5|Trioceros jacksonii|272
+533|5|Furcifer oustaleti|273
+534|5|Furcifer pardalis|273
+535|5|Chamaeleo calyptratus|270
+536|5|Correlophus ciliatus|274
+537|5|Hemitheconyx caudicinctus|275
+538|5|Homopholis fasciata|277
+539|5|Holodactylus africanus|278
+540|5|Ptenopus garrulus|279
+541|5|Hemidactylus frenatus|281
+542|5|Rhacodactylus auriculatus|282
+543|5|Teratoscincus scincus|283
+544|5|Aeluroscalabotes felinus|286
+545|5|Hemidactylus turcicus|281
+546|5|Gekko gecko|284
+547|5|Sauromalus ater|288
+548|5|Agama agama|289
+549|5|Basiliscus basiliscus|290
+550|5|Basiliscus plumifrons|290
+551|5|Sceloporus magister|291
+552|5|Sceloporus undulatus|291
+553|5|Lacerta viridis|292
+554|5|Phrynosoma cornutum|293
+555|5|Anguis fragilis|294
+556|5|Elaphe taeniura|296
+557|5|Boa constrictor|297
+558|5|Chilabothrus angulifer|298
+559|5|Corallus caninus|299
+560|5|Epicrates cenchria|301
+561|5|Lichanura trivirgata|302
+562|5|Ophiophagus hannah|304
+563|5|Naja kaouthia|303
+564|5|Pantherophis guttatus|305
+565|5|Thamnophis sirtalis|306
+566|5|Lampropeltis alterna|307
+567|5|Lampropeltis californiae|307
+568|5|Lampropeltis getula nigrita|307
+569|5|Lampropeltis triangulum|307
+570|5|Pituophis melanoleucus|308
+571|5|Python sebae|309
+572|5|Python regius|309
+573|5|Python bivittatus|309
+574|5|Python molurus|309
+575|5|Malayopython reticulatus|311
+576|5|Python brongersmai|309
+577|5|Pantherophis alleghaniensis|305
+578|5|Dispholidus typus|313
+579|5|Pituophis catenifer sayi|308
+580|5|Hydrodynastes gigas|314
+581|5|Boiga dendrophila|315
+582|5|Heterodon nasicus|316
+583|5|Dendroaspis polylepis|317
+584|5|Pseudonaja textilis|318
+585|5|Agkistrodon contortrix|319
+586|5|Bitis arietans|321
+587|5|Xenopeltis unicolor|323
+588|5|Testudo kleinmanni|217
+589|5|Stigmochelys pardalis|324
+590|5|Centrochelys sulcata|325
+591|5|Chelonoidis carbonarius|327
+592|5|Chelonoidis denticulatus|327
+593|5|Geochelone elegans|328
+594|5|Malacochersus tornieri|329
+595|5|Gopherus agassizii|330
+596|5|Aldabrachelys gigantea|331
+597|5|Pyxis arachnoides|332
+598|5|Manouria emys|333
+599|5|Terrapene carolina|334
+600|5|Terrapene ornata|334
+601|5|Trachemys scripta elegans|336
+602|5|Trachemys scripta scripta|336
+603|5|Macrochelys temminckii|339
+604|5|Chelydra serpentina|340
+605|5|Carettochelys insculpta|341
+606|5|Malaclemys terrapin|342
+607|5|Pelodiscus sinensis|343
+608|5|Emys orbicularis|344
+609|5|Pseudemys concinna|345
+610|5|Clemmys guttata|346
+611|5|Lithobates catesbeianus|347
+612|5|Ceratophrys ornata|348
+613|5|Hyla cinerea|349
+614|5|Lithobates pipiens|347
+615|5|Ranoidea caerulea|350
+616|5|Nyctimystes infrafrenatus|351
+617|5|Cynops orientalis|352
+618|5|Ambystoma mexicanum|353
+619|5|Serinus canaria|354
+620|5|Lonchura striata domestica|356
+621|5|Fringilla coelebs|357
+622|5|Erythrura gouldiae|358
+623|5|Chloris chloris|359
+624|5|Taeniopygia guttata|360
+625|5|Carduelis carduelis|361
+626|5|Padda oryzivora|362
+627|5|Coloeus monedula|364
+628|5|Pica pica|365
+629|5|Corvus corax|355
+630|5|Erithacus rubecula|366
+631|5|Corvus frugilegus|355
+632|5|Passer domesticus|368
+633|5|Sturnus vulgaris|369
+634|5|Turdus merula|372
+635|5|Turdus philomelos|372
+636|5|Parus major|373
+637|5|Pyrrhura molinae|374
+638|5|Aratinga jandaya|375
+639|5|Aratinga solstitialis|375
+640|5|Pyrrhura perlata|374
+641|5|Guarouba guarouba|376
+642|5|Aratinga nenday|375
+643|5|Cyanoliseus patagonus|377
+644|5|Pionites melanocephalus|378
+645|5|Pionites leucogaster|378
+646|5|Cacatua ducorpsii|379
+647|5|Eolophus roseicapilla|380
+648|5|Cacatua goffiniana|379
+649|5|Lophochroa leadbeateri|381
+650|5|Cacatua moluccensis|379
+651|5|Cacatua galerita|379
+652|5|Cacatua sulphurea|379
+653|5|Cacatua alba|379
+654|5|Cacatua citrinocristata|379
+655|5|Trichoglossus moluccanus|382
+656|5|Agapornis nigrigenis|383
+657|5|Agapornis fischeri|383
+658|5|Agapornis roseicollis|383
+659|5|Ara ararauna|229
+660|5|Ara chloropterus|229
+661|5|Diopsittaca nobilis|384
+662|5|Anodorhynchus hyacinthinus|385
+663|5|Ara militaris|229
+664|5|Ara macao|229
+665|5|Psittacula eupatria|386
+666|5|Polytelis swainsonii|387
+667|5|Myiopsitta monachus|388
+668|5|Psittacula krameri|386
+669|5|Neophema splendida|389
+670|5|Platycercus elegans|390
+671|5|Platycercus eximius|390
+672|5|Platycercus caledonicus|390
+673|5|Amazona aestiva|228
+674|5|Amazona leucocephala|228
+675|5|Amazona oratrix|228
+676|5|Amazona ventralis|228
+677|5|Amazona farinosa|228
+678|5|Amazona amazonica|228
+679|5|Amazona ochrocephala|228
+680|5|Amazona auropalliata|228
+681|5|Amazona barbadensis|228
+682|5|Poicephalus cryptoxanthus|392
+683|5|Eclectus roratus|393
+684|5|Deroptyus accipitrinus|394
+685|5|Poicephalus gulielmi|392
+686|5|Poicephalus meyeri|392
+687|5|Pionus fuscus|396
+688|5|Pionus maximiliani|396
+689|5|Poicephalus rueppellii|392
+690|5|Poicephalus senegalus|392
+691|5|Psittacus timneh|227
+692|5|Coracopsis vasa|397
+693|5|Numida meleagris|398
+694|5|Pavo cristatus|400
+695|5|Coturnix coturnix|401
+696|5|Phasianus colchicus|402
+697|5|Columba livia|403
+698|5|Dromaius novaehollandiae|405
+699|5|Struthio camelus|406
+700|5|Streptopelia decaocto|408
+701|5|Buteo buteo|409
+702|5|Aquila spilogaster|411
+703|5|Haliaeetus leucocephalus|412
+704|5|Terathopius ecaudatus|413
+705|5|Aquila verreauxii|411
+706|5|Haliaeetus vocifer|412
+707|5|Aquila chrysaetos|411
+708|5|Aquila heliaca|411
+709|5|Polemaetus bellicosus|414
+710|5|Aquila nipalensis|411
+711|5|Haliaeetus albicilla|412
+712|5|Falco femoralis|415
+713|5|Falco peregrinus pelegrinoides|415
+714|5|Falco rusticolus|415
+715|5|Falco subbuteo|415
+716|5|Falco tinnunculus|415
+717|5|Falco biarmicus|415
+718|5|Falco jugger|415
+719|5|Falco columbarius|415
+720|5|Falco peregrinus|415
+721|5|Falco cherrug|415
+722|5|Circus cyaneus|416
+723|5|Circus pygargus|416
+724|5|Accipiter gentilis|417
+725|5|Accipiter cooperii|417
+726|5|Buteo regalis|409
+727|5|Parabuteo unicinctus|418
+728|5|Buteo jamaicensis|409
+729|5|Accipiter nisus|417
+730|5|Milvus migrans|419
+731|5|Milvus milvus|419
+732|5|Pandion haliaetus|420
+733|5|Bubo africanus|421
+734|5|Tyto alba|422
+735|5|Bubo bengalensis|421
+736|5|Athene cunicularia|423
+737|5|Bubo bubo|421
+738|5|Strix nebulosa|424
+739|5|Athene noctua|423
+740|5|Asio otus|425
+741|5|Otus scops|426
+742|5|Bubo scandiacus|421
+743|5|Pulsatrix perspicillata|427
+744|5|Strix aluco|424
+745|5|Strix uralensis|424
+746|5|Strix woodfordii|424
+747|5|Coragyps atratus|428
+748|5|Gypaetus barbatus|429
+749|5|Neophron percnopterus|430
+750|5|Gyps fulvus|431
+751|5|Gypohierax angolensis|432
+752|5|Cathartes aura|433
+753|5|Gyps africanus|431
+754|5|Anas platyrhynchos domesticus|202
+755|5|Anas platyrhynchos|202
+756|5|Aix galericulata|434
+757|5|Cairina moschata|435
+758|5|Anser anser domesticus|203
+759|5|Branta leucopsis|436
+760|5|Branta canadensis|436
+761|5|Branta sandvicensis|436
+762|5|Cygnus columbianus bewickii|204
+763|5|Cygnus atratus|204
+764|5|Cygnus olor|204
+765|5|Anser indicus|203
+766|5|Anser anser|203
